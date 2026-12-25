@@ -8,9 +8,15 @@ export const t = {
     light: 'Tema claro',
     dark: 'Tema oscuro',
   },
+  brand: {
+    name: 'Stratos',
+  },
   password: {
     show: 'Mostrar contraseña',
     hide: 'Ocultar contraseña',
+  },
+  image: {
+    pending: 'Imagen pendiente',
   },
   home: {
     title: 'Stratos',
