@@ -1,5 +1,6 @@
 import type { Metadata } from 'next'
 import { Figtree } from 'next/font/google'
+import { ThemeProvider } from '@/components/layout/ThemeProvider'
 import { t } from '@/texts/es'
 import './globals.css'
 
@@ -15,8 +16,11 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: LayoutProps<'/'>) {
   return (
-    <html lang="es" className={figtree.variable}>
-      <body>{children}</body>
+    // The theme attribute is set before hydration, so it never matches the server HTML.
+    <html lang="es" className={figtree.variable} suppressHydrationWarning>
+      <body>
+        <ThemeProvider>{children}</ThemeProvider>
+      </body>
     </html>
   )
 }
