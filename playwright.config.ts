@@ -26,6 +26,8 @@ export default defineConfig({
   webServer: {
     command: `pnpm build && pnpm start --port ${PORT}`,
     url: `http://localhost:${PORT}`,
+    // The internal /ui page is hidden in production builds unless this is set.
+    env: { SHOW_UI_PAGE: 'true' },
     timeout: 120_000,
   },
 })
