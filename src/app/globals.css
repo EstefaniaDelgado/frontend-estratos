@@ -1,1 +1,242 @@
 @import 'tailwindcss';
+
+/*
+ * Design tokens. Source of truth: .claude/docs/02.sistema-de-diseno.md
+ * Raw values live here, once per theme. Components only use the utilities that
+ * `@theme` generates from them (bg-page, text-muted, rounded-card, shadow-card…).
+ */
+:root {
+  color-scheme: light;
+
+  /* Base, text and accent */
+  --page: #e8ecfd;
+  --solid: #ffffff;
+  --glass: rgb(255 255 255 / 0.62);
+  --edge: rgb(255 255 255 / 0.95);
+  --line: #dde2f8;
+  --input: #868bb6;
+  --fg: #15184a;
+  --muted: #545a84;
+  --accent: #3450e0;
+  --accent-soft: rgb(77 104 245 / 0.15);
+  --brand-green: #6cbb2d;
+
+  /* States */
+  --success: #6cbb2d;
+  --warning: #d97706;
+
+  /* Inks: text and icons over a tinted background */
+  --ink-water: #0a5796;
+  --ink-gas: #a1440a;
+  --ink-energy: #5030cc;
+  --ink-success: #2c610e;
+  --ink-warning: #7a4800;
+  --ink-danger: #a61616;
+
+  /* Elevation and page glow */
+  --elevation-card: 0 16px 40px rgb(80 96 210 / 0.14), inset 0 1px 0 rgb(255 255 255 / 0.9);
+  --glow-1: rgb(128 160 255 / 0.38);
+  --glow-2: rgb(176 140 255 / 0.34);
+  --glow-3: rgb(140 190 255 / 0.32);
+  --glow-4: rgb(190 160 255 / 0.28);
+}
+
+[data-theme='dark'] {
+  color-scheme: dark;
+
+  --page: #0c0b24;
+  --solid: #181742;
+  --glass: rgb(36 35 88 / 0.6);
+  --edge: rgb(165 172 255 / 0.18);
+  --line: #2c2a5c;
+  --input: #7876b8;
+  --fg: #f2f3ff;
+  --muted: #b0b3d8;
+  --accent: #9db0ff;
+  --accent-soft: rgb(125 145 255 / 0.22);
+  --brand-green: #7ed63f;
+
+  --success: #7ed63f;
+  --warning: #fbc53a;
+
+  --ink-water: #80c6fb;
+  --ink-gas: #fdae6b;
+  --ink-energy: #c0b0ff;
+  --ink-success: #94e35c;
+  --ink-warning: #fbc53a;
+  --ink-danger: #ffa0a0;
+
+  --elevation-card: 0 18px 40px rgb(0 0 0 / 0.4), inset 0 1px 0 rgb(255 255 255 / 0.05);
+  --glow-1: rgb(61 110 255 / 0.26);
+  --glow-2: rgb(124 80 245 / 0.28);
+  --glow-3: rgb(61 123 255 / 0.16);
+  --glow-4: rgb(124 92 252 / 0.18);
+}
+
+/* Tokens that change with the theme (or come from next/font). */
+@theme inline {
+  --font-sans: var(--font-figtree), system-ui, sans-serif;
+
+  --color-*: initial;
+  --color-page: var(--page);
+  --color-solid: var(--solid);
+  --color-glass: var(--glass);
+  --color-edge: var(--edge);
+  --color-line: var(--line);
+  --color-input: var(--input);
+  --color-fg: var(--fg);
+  --color-muted: var(--muted);
+  --color-accent: var(--accent);
+  --color-accent-soft: var(--accent-soft);
+  --color-brand-green: var(--brand-green);
+  --color-success: var(--success);
+  --color-warning: var(--warning);
+  --color-ink-water: var(--ink-water);
+  --color-ink-gas: var(--ink-gas);
+  --color-ink-energy: var(--ink-energy);
+  --color-ink-success: var(--ink-success);
+  --color-ink-warning: var(--ink-warning);
+  --color-ink-danger: var(--ink-danger);
+
+  --shadow-*: initial;
+  --shadow-card: var(--elevation-card);
+}
+
+/* Tokens with the same value in both themes. */
+@theme {
+  --color-white: #ffffff;
+  --color-brand-from: #3553e8;
+  --color-brand-to: #6b48e8;
+  --color-water: #1e88e5;
+  --color-gas: #f97316;
+  --color-energy: #7c5cfc;
+  --color-danger: #e5484d;
+  --color-danger-solid: #c42b2b;
+  --color-water-soft: rgb(30 136 229 / 0.15);
+  --color-gas-soft: rgb(249 115 22 / 0.16);
+  --color-energy-soft: rgb(124 92 252 / 0.17);
+  --color-success-soft: rgb(108 187 45 / 0.18);
+  --color-warning-soft: rgb(217 119 6 / 0.15);
+  --color-danger-soft: rgb(220 38 38 / 0.14);
+  --color-funnel-1: #3553e8;
+  --color-funnel-2: #2270c4;
+  --color-funnel-3: #6b48e8;
+  --color-funnel-4: #a8368c;
+
+  --shadow-button: 0 10px 22px rgb(72 76 232 / 0.3);
+  --shadow-float: 0 40px 80px rgb(80 90 230 / 0.25);
+
+  --radius-*: initial;
+  --radius-tag: 8px;
+  --radius-filter: 10px;
+  --radius-control: 12px;
+  --radius-card: 16px;
+
+  /* Sizes in rem so they follow the browser font size (1rem = 16px). */
+  --text-*: initial;
+  --text-display: 4.375rem;
+  --text-display--line-height: 4.5rem;
+  --text-display--letter-spacing: -0.028em;
+  --text-display--font-weight: 800;
+  --text-display-auth: 2.875rem;
+  --text-display-auth--line-height: 3.0625rem;
+  --text-display-auth--letter-spacing: -0.025em;
+  --text-display-auth--font-weight: 800;
+  --text-heading-section: 2.375rem;
+  --text-heading-section--line-height: 2.625rem;
+  --text-heading-section--letter-spacing: -0.02em;
+  --text-heading-section--font-weight: 800;
+  --text-heading-page: 2.25rem;
+  --text-heading-page--line-height: 2.5rem;
+  --text-heading-page--letter-spacing: -0.02em;
+  --text-heading-page--font-weight: 800;
+  --text-kpi: 2rem;
+  --text-kpi--line-height: 2.125rem;
+  --text-kpi--font-weight: 800;
+  --text-heading-card: 1.125rem;
+  --text-heading-card--line-height: 1.5rem;
+  --text-heading-card--font-weight: 800;
+  --text-lead: 1.375rem;
+  --text-lead--line-height: 1.875rem;
+  --text-lead--font-weight: 400;
+  --text-body: 0.9375rem;
+  --text-body--line-height: 1.4375rem;
+  --text-body--font-weight: 400;
+  --text-body-sm: 0.875rem;
+  --text-body-sm--line-height: 1.3125rem;
+  --text-body-sm--font-weight: 400;
+  --text-label: 0.8125rem;
+  --text-label--line-height: 1.125rem;
+  --text-label--font-weight: 700;
+  --text-eyebrow: 0.75rem;
+  --text-eyebrow--line-height: 1rem;
+  --text-eyebrow--letter-spacing: 0.26em;
+  --text-eyebrow--font-weight: 700;
+  --text-caption: 0.75rem;
+  --text-caption--line-height: 1.125rem;
+  --text-caption--font-weight: 500;
+
+  --breakpoint-*: initial;
+  --breakpoint-md: 768px;
+  --breakpoint-lg: 1024px;
+  --breakpoint-xl: 1200px;
+  --breakpoint-2xl: 1440px;
+
+  --ease-standard: cubic-bezier(0.22, 0.61, 0.36, 1);
+  --default-transition-duration: 200ms;
+  --default-transition-timing-function: cubic-bezier(0.22, 0.61, 0.36, 1);
+}
+
+@layer base {
+  /* No font size here: it would rescale every rem in the design. */
+  html {
+    @apply bg-page font-sans text-fg;
+  }
+
+  body {
+    @apply text-body;
+  }
+
+  /* Page glow: one fixed layer behind the content, never animated. */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+    background:
+      radial-gradient(900px 620px at 0% 0%, var(--glow-1), transparent 70%),
+      radial-gradient(800px 600px at 100% 12%, var(--glow-2), transparent 70%),
+      radial-gradient(900px 700px at 70% 58%, var(--glow-3), transparent 70%),
+      radial-gradient(800px 600px at 8% 80%, var(--glow-4), transparent 70%);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 2px;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    ::before,
+    ::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+      scroll-behavior: auto !important;
+    }
+  }
+}
+
+/* Glass card surface. Only for cards, never for rows of a long list. */
+@utility glass {
+  background-color: var(--glass);
+  border: 1px solid var(--edge);
+  box-shadow: var(--elevation-card);
+  backdrop-filter: blur(20px);
+}
+
+/* Main action of the screen. Text on top is always white. */
+@utility bg-brand-gradient {
+  background-image: linear-gradient(135deg, var(--color-brand-from), var(--color-brand-to));
+}
