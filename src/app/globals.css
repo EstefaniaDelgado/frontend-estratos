@@ -43,6 +43,7 @@
 
   /* Elevation and page glow */
   --elevation-card: 0 16px 40px rgb(80 96 210 / 0.14), inset 0 1px 0 rgb(255 255 255 / 0.9);
+  --veil: 238 241 254;
   --glow-1: rgb(128 160 255 / 0.38);
   --glow-2: rgb(176 140 255 / 0.34);
   --glow-3: rgb(140 190 255 / 0.32);
@@ -83,6 +84,7 @@
   --ink-danger: #ffa0a0;
 
   --elevation-card: 0 18px 40px rgb(0 0 0 / 0.4), inset 0 1px 0 rgb(255 255 255 / 0.05);
+  --veil: 12 11 36;
   --glow-1: rgb(61 110 255 / 0.26);
   --glow-2: rgb(124 80 245 / 0.28);
   --glow-3: rgb(61 123 255 / 0.16);
@@ -124,6 +126,7 @@
 
   --shadow-*: initial;
   --shadow-card: var(--elevation-card);
+  --shadow-node: 0 0 0 8px var(--accent-soft), 0 0 30px rgb(75 110 255 / 0.5);
   --shadow-halo-accent: 0 0 0 4px color-mix(in srgb, var(--accent) 16%, transparent);
   --shadow-halo-danger: 0 0 0 4px color-mix(in srgb, var(--danger-line) 14%, transparent);
 }
@@ -137,6 +140,7 @@
   --color-brand-to-hover: #5c3bd8;
   --color-brand-from-pressed: #2439b8;
   --color-brand-to-pressed: #4f31c0;
+  --color-brand-ink: #2b2f9e;
   --color-water: #1e88e5;
   --color-gas: #f97316;
   --color-energy: #7c5cfc;
@@ -156,6 +160,7 @@
   --shadow-button: 0 10px 22px rgb(72 76 232 / 0.3);
   --shadow-button-hover: 0 14px 28px rgb(72 76 232 / 0.38);
   --shadow-button-pressed: 0 4px 10px rgb(72 76 232 / 0.3);
+  --shadow-banner: 0 30px 60px rgb(72 76 232 / 0.35);
   --shadow-float: 0 40px 80px rgb(80 90 230 / 0.25);
 
   --radius-*: initial;
@@ -170,6 +175,14 @@
   --text-display--line-height: 4.5rem;
   --text-display--letter-spacing: -0.028em;
   --text-display--font-weight: 800;
+  --text-display-md: 2.75rem;
+  --text-display-md--line-height: 3rem;
+  --text-display-md--letter-spacing: -0.028em;
+  --text-display-md--font-weight: 800;
+  --text-display-sm: 2.125rem;
+  --text-display-sm--line-height: 2.375rem;
+  --text-display-sm--letter-spacing: -0.028em;
+  --text-display-sm--font-weight: 800;
   --text-display-auth: 2.875rem;
   --text-display-auth--line-height: 3.0625rem;
   --text-display-auth--letter-spacing: -0.025em;
@@ -178,6 +191,10 @@
   --text-heading-section--line-height: 2.625rem;
   --text-heading-section--letter-spacing: -0.02em;
   --text-heading-section--font-weight: 800;
+  --text-heading-section-sm: 1.75rem;
+  --text-heading-section-sm--line-height: 2rem;
+  --text-heading-section-sm--letter-spacing: -0.02em;
+  --text-heading-section-sm--font-weight: 800;
   --text-heading-page: 2.25rem;
   --text-heading-page--line-height: 2.5rem;
   --text-heading-page--letter-spacing: -0.02em;
@@ -185,12 +202,18 @@
   --text-kpi: 2rem;
   --text-kpi--line-height: 2.125rem;
   --text-kpi--font-weight: 800;
+  --text-heading-feature: 1.5rem;
+  --text-heading-feature--line-height: 1.875rem;
+  --text-heading-feature--font-weight: 800;
   --text-heading-card: 1.125rem;
   --text-heading-card--line-height: 1.5rem;
   --text-heading-card--font-weight: 800;
   --text-lead: 1.375rem;
   --text-lead--line-height: 1.875rem;
   --text-lead--font-weight: 400;
+  --text-subtitle: 1.0625rem;
+  --text-subtitle--line-height: 1.625rem;
+  --text-subtitle--font-weight: 400;
   --text-body: 0.9375rem;
   --text-body--line-height: 1.4375rem;
   --text-body--font-weight: 400;
@@ -223,6 +246,7 @@
   /* No font size here: it would rescale every rem in the design. */
   html {
     @apply bg-page font-sans text-fg;
+    scroll-behavior: smooth;
   }
 
   body {
@@ -286,5 +310,28 @@
     135deg,
     var(--color-brand-from-pressed),
     var(--color-brand-to-pressed)
+  );
+}
+
+/* Keeps the hero text readable over the photo, and fades out towards the bottom. */
+@utility hero-veil {
+  background-image: linear-gradient(
+    90deg,
+    rgb(var(--veil) / 0.94) 0,
+    rgb(var(--veil) / 0.88) 440px,
+    rgb(var(--veil) / 0.55) 560px,
+    rgb(var(--veil) / 0) 100%
+  );
+  mask-image: linear-gradient(180deg, #000 62%, transparent 80%);
+}
+
+/* Line with the resource colors. Set --line-angle to 180deg to draw it vertically. */
+@utility bg-resource-line {
+  background-image: linear-gradient(
+    var(--line-angle, 90deg),
+    var(--color-water),
+    var(--color-gas),
+    var(--color-energy),
+    var(--brand-green)
   );
 }

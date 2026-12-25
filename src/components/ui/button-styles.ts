@@ -1,6 +1,6 @@
 import { cn } from '@/lib/cn'
 
-export type ButtonVariant = 'primary' | 'secondary' | 'soft'
+export type ButtonVariant = 'primary' | 'secondary' | 'soft' | 'inverse'
 export type ButtonSize = 'sm' | 'md' | 'lg'
 
 export type ButtonStyleProps = {
@@ -19,12 +19,16 @@ const VARIANTS: Record<ButtonVariant, string> = {
   secondary:
     'border-[1.5px] border-accent bg-glass text-accent hover:bg-accent-soft hover:text-accent-strong active:border-accent-strong active:bg-accent-soft-hover active:text-accent-strong',
   soft: 'bg-accent-soft text-accent hover:bg-accent-soft-hover active:bg-accent-soft-hover active:text-accent-strong',
+  // White button, only over the brand gradient. White focus ring: the accent one would not show.
+  inverse:
+    'bg-white text-brand-ink hover:bg-white/90 active:bg-white/80 focus-visible:outline-white',
 }
 
 const DISABLED: Record<ButtonVariant, string> = {
   primary: 'bg-disabled text-disabled-fg',
   secondary: 'border-[1.5px] border-disabled-line bg-glass text-disabled-fg',
   soft: 'bg-neutral-soft text-disabled-fg',
+  inverse: 'bg-white/60 text-brand-ink',
 }
 
 const SIZES: Record<ButtonSize, string> = {

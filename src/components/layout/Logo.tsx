@@ -2,12 +2,12 @@ import { cn } from '@/lib/cn'
 import { t } from '@/texts/es'
 
 const SIZES = {
-  md: 'w-50',
+  md: 'w-40 md:w-50',
   lg: 'w-55',
 } as const
 
 type LogoProps = {
-  /** md: 200px (headers) · lg: 220px (auth card) */
+  /** md: 200px, 160px on phones (headers) · lg: 220px (auth card) */
   size?: keyof typeof SIZES
 }
 
