@@ -52,7 +52,7 @@ test.describe('manual choice', () => {
 })
 
 test('rendered sizes match the design in pixels', async ({ page }) => {
-  await page.goto('/')
+  await page.goto('/ui')
 
   await expect(page.locator('body')).toHaveCSS('font-size', '15px')
   await expect(page.getByRole('heading', { level: 1 })).toHaveCSS('font-size', '36px')
