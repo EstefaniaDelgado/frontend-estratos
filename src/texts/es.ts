@@ -1,10 +1,18 @@
+import { landing } from './landing'
+
 export const t = {
+  landing,
   nav: {
     skipToContent: 'Saltar al contenido',
     openMenu: 'Abrir menú',
     closeMenu: 'Cerrar menú',
     menu: 'Menú',
     main: 'Principal',
+  },
+  login: {
+    title: 'Inicio de sesión',
+    soon: 'Esta pantalla estará disponible pronto.',
+    backHome: 'Volver al inicio',
   },
   meta: {
     title: 'Stratos · Monitoreo de agua, gas y energía',
@@ -27,9 +35,5 @@ export const t = {
   },
   time: {
     now: 'hace un momento',
-  },
-  home: {
-    title: 'Stratos',
-    description: 'Agua, gas y energía conectados en una sola plataforma.',
   },
 } as const
