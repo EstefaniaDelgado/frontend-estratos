@@ -1,5 +1,5 @@
 import Link from 'next/link'
-import { Logo } from '@/components/layout/Logo'
+import { HeaderBar } from '@/components/layout/HeaderBar'
 import { ThemeToggle } from '@/components/layout/ThemeToggle'
 import { ButtonLink } from '@/components/ui/ButtonLink'
 import { ROUTES, toSection } from '@/lib/routes'
@@ -9,11 +9,7 @@ import { NAV_LINKS } from './nav-links'
 
 export function SiteHeader() {
   return (
-    <header className="mx-3 my-3.5 flex h-18 items-center justify-between gap-3 rounded-card glass px-4 md:mx-6 md:gap-5 md:px-6">
-      <Link href={ROUTES.home} className="min-w-0 rounded-tag">
-        <Logo />
-      </Link>
-
+    <HeaderBar>
       <nav aria-label={t.nav.main} className="hidden xl:block">
         <ul className="flex items-center gap-8 text-body font-bold">
           {NAV_LINKS.map(({ href, label }) => (
@@ -41,6 +37,6 @@ export function SiteHeader() {
         </div>
         <MobileMenu />
       </div>
-    </header>
+    </HeaderBar>
   )
 }
