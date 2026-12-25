@@ -1,6 +1,8 @@
 export const ROUTES = {
   home: '/',
   login: '/login',
+  forgotPassword: '/forgot-password',
+  dashboard: '/dashboard',
 } as const
 
 /** Sections of the landing page. The values are the ids of the elements. */

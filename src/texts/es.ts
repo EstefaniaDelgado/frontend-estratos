@@ -1,6 +1,8 @@
+import { auth } from './auth'
 import { landing } from './landing'
 
 export const t = {
+  auth,
   landing,
   nav: {
     skipToContent: 'Saltar al contenido',
@@ -9,10 +11,15 @@ export const t = {
     menu: 'Menú',
     main: 'Principal',
   },
-  login: {
-    title: 'Inicio de sesión',
-    soon: 'Esta pantalla estará disponible pronto.',
-    backHome: 'Volver al inicio',
+  comingSoon: 'Esta pantalla estará disponible pronto.',
+  resources: {
+    water: 'Agua',
+    gas: 'Gas',
+    energy: 'Energía',
+  },
+  dashboard: {
+    title: 'Vista general',
+    signOut: 'Cerrar sesión',
   },
   meta: {
     title: 'Stratos · Monitoreo de agua, gas y energía',

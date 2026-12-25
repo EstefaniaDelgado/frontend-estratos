@@ -1,0 +1,65 @@
+import AxeBuilder from '@axe-core/playwright'
+import { expect, test } from '@playwright/test'
+
+test('goes from the landing to the dashboard', async ({ page }) => {
+  await page.goto('/')
+  await page.getByRole('main').getByRole('link', { name: 'Iniciar sesión' }).click()
+  await expect(page.getByRole('heading', { level: 1, name: 'Bienvenido' })).toBeVisible()
+
+  await page.getByLabel('Correo electrónico').fill('demo@stratos.com')
+  await page.getByLabel('Contraseña', { exact: true }).fill('Stratos2026')
+  await page.keyboard.press('Enter')
+
+  await expect(page).toHaveURL('/dashboard')
+  await expect(page.getByRole('heading', { level: 1, name: 'Vista general' })).toBeVisible()
+
+  await page.goBack()
+  await expect(page.getByLabel('Contraseña', { exact: true })).toHaveValue('')
+  await expect(page.getByRole('button', { name: 'Iniciar sesión' })).toBeVisible()
+})
+
+test('the form does not move when the field errors appear', async ({ page }) => {
+  await page.goto('/login')
+  const button = page.getByRole('button', { name: 'Iniciar sesión' })
+  const before = await button.boundingBox()
+
+  await button.click()
+
+  await expect(page.getByText('Escribe tu correo')).toBeVisible()
+  expect(await button.boundingBox()).toEqual(before)
+})
+
+test('does not offer sign-up, "remember me" or social access', async ({ page }) => {
+  await page.goto('/login')
+
+  await expect(page.getByText(/regístrate|recordarme|google|microsoft/i)).toHaveCount(0)
+})
+
+test('fits every width of the design', async ({ page }) => {
+  await page.goto('/login')
+  for (const width of [360, 390, 768, 1024, 1200, 1440, 1920]) {
+    await page.setViewportSize({ width, height: 900 })
+    const overflow = await page.evaluate(
+      () => document.documentElement.scrollWidth - document.documentElement.clientWidth,
+    )
+    expect(overflow, `at ${width}px`).toBe(0)
+  }
+})
+
+for (const theme of ['light', 'dark'] as const) {
+  test.describe(`theme: ${theme}`, () => {
+    test.use({ colorScheme: theme })
+
+    test('has no accessibility issues, also with errors', async ({ page }) => {
+      await page.goto('/login')
+      expect((await new AxeBuilder({ page }).analyze()).violations).toEqual([])
+
+      await page.getByLabel('Correo electrónico').fill('otra@empresa.com')
+      await page.getByLabel('Contraseña', { exact: true }).fill('incorrecta')
+      await page.getByRole('button', { name: 'Iniciar sesión' }).click()
+      await expect(page.getByText('El correo o la contraseña no coinciden')).toBeVisible()
+
+      expect((await new AxeBuilder({ page }).analyze()).violations).toEqual([])
+    })
+  })
+}
