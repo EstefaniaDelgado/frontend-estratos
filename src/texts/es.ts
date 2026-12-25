@@ -18,6 +18,9 @@ export const t = {
   image: {
     pending: 'Imagen pendiente',
   },
+  time: {
+    now: 'hace un momento',
+  },
   home: {
     title: 'Stratos',
     description: 'Agua, gas y energía conectados en una sola plataforma.',
