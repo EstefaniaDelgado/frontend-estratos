@@ -1,6 +1,13 @@
 export const t = {
+  nav: {
+    skipToContent: 'Saltar al contenido',
+    openMenu: 'Abrir menú',
+    closeMenu: 'Cerrar menú',
+    menu: 'Menú',
+    main: 'Principal',
+  },
   meta: {
-    title: 'Stratos',
+    title: 'Stratos · Monitoreo de agua, gas y energía',
     description: 'Agua, gas y energía conectados en una sola plataforma.',
   },
   theme: {

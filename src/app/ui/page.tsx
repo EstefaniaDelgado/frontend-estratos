@@ -15,6 +15,7 @@ import type { Metadata } from 'next'
 import { notFound } from 'next/navigation'
 import type { ReactNode } from 'react'
 import { Logo } from '@/components/layout/Logo'
+import { MAIN_CONTENT_ID } from '@/lib/routes'
 import { ThemeToggle } from '@/components/layout/ThemeToggle'
 import { Badge } from '@/components/ui/Badge'
 import { Button } from '@/components/ui/Button'
@@ -99,7 +100,7 @@ export default function DesignSystemPage() {
   if (process.env.NODE_ENV === 'production' && process.env.SHOW_UI_PAGE !== 'true') notFound()
 
   return (
-    <main className="mx-auto flex max-w-326 flex-col gap-6 px-5 py-6 md:px-6">
+    <main id={MAIN_CONTENT_ID} className="mx-auto flex max-w-326 flex-col gap-6 px-5 py-6 md:px-6">
       <div className="flex flex-wrap items-center justify-between gap-4">
         <Logo />
         <ThemeToggle />
