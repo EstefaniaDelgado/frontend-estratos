@@ -15,7 +15,8 @@ export const landing = {
     title: 'Monitorea lo que importa, en',
     titleHighlight: 'tiempo real',
     description: 'Agua, gas y energía conectados en una sola plataforma.',
-    image: 'Medidores, ciudad y panel de Stratos',
+    image:
+      'Medidores con señal inalámbrica, ciudad con vegetación, nodos de agua, gas y energía y el panel de Stratos',
   },
   benefits: {
     readings: {
@@ -99,18 +100,22 @@ export const landing = {
     eyebrow: 'Sectores',
     title: 'Hecho para quien administra varios puntos',
     description: 'Desde un conjunto residencial hasta una planta.',
-    items: [
-      {
-        title: 'Conjuntos residenciales',
-        description: 'Consumos de zonas comunes y unidades en un solo lugar.',
-      },
-      { title: 'Empresas y sedes', description: 'Compara sitios y prioriza dónde actuar.' },
-      { title: 'Industria', description: 'Vigila medidores críticos de planta y bodega.' },
-      {
-        title: 'Administración de propiedades',
-        description: 'Reportes claros para propietarios y consejos.',
-      },
-    ],
+    residential: {
+      title: 'Conjuntos residenciales',
+      description: 'Consumos de zonas comunes y unidades en un solo lugar.',
+    },
+    companies: {
+      title: 'Empresas y sedes',
+      description: 'Compara sitios y prioriza dónde actuar.',
+    },
+    industry: {
+      title: 'Industria',
+      description: 'Vigila medidores críticos de planta y bodega.',
+    },
+    properties: {
+      title: 'Administración de propiedades',
+      description: 'Reportes claros para propietarios y consejos.',
+    },
   },
   faq: {
     eyebrow: 'Recursos',
