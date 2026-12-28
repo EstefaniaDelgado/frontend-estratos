@@ -9,6 +9,8 @@ export default defineConfig([
   // Must stay last: turns off rules that conflict with Prettier.
   prettier,
   globalIgnores([
+    // Local documents and backups: they are not part of the project.
+    '.claude/**',
     '.next/**',
     'out/**',
     'build/**',

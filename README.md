@@ -28,3 +28,7 @@ pnpm dev                                # http://localhost:3000
 | `pnpm test`         | Tests unitarios y de componentes           |
 | `pnpm test:e2e`     | Tests de navegador (hace el build primero) |
 | `pnpm check`        | Lint, tipos, formato y tests               |
+
+## Commits
+
+[husky](https://typicode.github.io/husky/) revisa cada commit: ESLint y Prettier sobre los archivos preparados, y el mensaje con commitlint (Conventional Commits, en inglés y en una sola línea).
