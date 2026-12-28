@@ -38,8 +38,11 @@ export function LoginForm() {
       const result = await signIn(values)
 
       if (!result.ok) {
+        const isDisabled = result.reason === 'account-disabled'
         // Does not say which of the two is wrong, so it does not reveal who has an account.
-        setError('root', { message: messages.invalidCredentials })
+        setError('root', {
+          message: isDisabled ? messages.accountDisabled : messages.invalidCredentials,
+        })
         setFocus('password')
         return
       }

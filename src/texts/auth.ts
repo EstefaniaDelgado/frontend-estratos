@@ -14,7 +14,10 @@ export const auth = {
   },
   errors: {
     passwordRequired: 'Escribe tu contraseña',
-    invalidCredentials: 'El correo o la contraseña no coinciden. Revísalos e inténtalo de nuevo.',
+    // Also covers a pending invitation without revealing if the email has an account.
+    invalidCredentials:
+      'El correo o la contraseña no coinciden. Si te invitaron y aún no tienes contraseña, créala desde el enlace del correo de invitación.',
+    accountDisabled: 'Tu cuenta está desactivada. Contacta a tu administrador para reactivarla.',
     unexpected: 'No pudimos iniciar sesión. Vuelve a intentarlo en unos minutos.',
   },
   login: {

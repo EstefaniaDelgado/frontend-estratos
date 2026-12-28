@@ -54,6 +54,15 @@ test('with wrong credentials it explains it and keeps the email', async () => {
   expect(push).not.toHaveBeenCalled()
 })
 
+test('says when the account is disabled', async () => {
+  vi.mocked(signIn).mockResolvedValue({ ok: false, reason: 'account-disabled' })
+
+  await submit('ana@empresa.com', 'Secreta1')
+
+  expect(await screen.findByRole('alert')).toHaveTextContent('Tu cuenta está desactivada')
+  expect(push).not.toHaveBeenCalled()
+})
+
 test('if the service fails it says so and lets you try again', async () => {
   vi.mocked(signIn).mockRejectedValue(new Error('network'))
 
