@@ -126,3 +126,11 @@ for (const theme of ['light', 'dark'] as const) {
     await expect(dialog.getByLabel('Nombre')).toHaveValue('')
   })
 }
+
+test('search engines only find the landing page', async ({ request }) => {
+  const sitemap = await (await request.get('/sitemap.xml')).text()
+  const robots = await (await request.get('/robots.txt')).text()
+
+  expect(sitemap.match(/<loc>.*?<\/loc>/g)).toEqual(['<loc>https://stratos-iot.com</loc>'])
+  expect(robots).toContain('Disallow: /dashboard')
+})

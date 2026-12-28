@@ -2,6 +2,7 @@ import type { Metadata } from 'next'
 import { Figtree } from 'next/font/google'
 import { SkipLink } from '@/components/layout/SkipLink'
 import { ThemeSync } from '@/components/layout/ThemeSync'
+import { SITE_URL } from '@/lib/site'
 import { THEME_SCRIPT } from '@/lib/theme'
 import { t } from '@/texts/es'
 import './globals.css'
@@ -12,6 +13,7 @@ const figtree = Figtree({
 })
 
 export const metadata: Metadata = {
+  metadataBase: new URL(SITE_URL),
   title: t.meta.title,
   description: t.meta.description,
   openGraph: {
