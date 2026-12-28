@@ -2,8 +2,9 @@ import Link from 'next/link'
 import { HeaderBar } from '@/components/layout/HeaderBar'
 import { ThemeToggle } from '@/components/layout/ThemeToggle'
 import { ButtonLink } from '@/components/ui/ButtonLink'
-import { ROUTES, toSection } from '@/lib/routes'
+import { ROUTES } from '@/lib/routes'
 import { t } from '@/texts/es'
+import { DemoRequestButton } from './DemoRequestButton'
 import { MobileMenu } from './MobileMenu'
 import { NAV_LINKS } from './nav-links'
 
@@ -28,9 +29,7 @@ export function SiteHeader() {
       <div className="flex shrink-0 items-center gap-3">
         <ThemeToggle />
         <div className="hidden items-center gap-3 xl:flex">
-          <ButtonLink href={toSection('demo')} variant="secondary" size="sm">
-            {t.landing.actions.requestDemo}
-          </ButtonLink>
+          <DemoRequestButton variant="secondary" size="sm" />
           <ButtonLink href={ROUTES.login} size="sm">
             {t.landing.actions.signIn}
           </ButtonLink>

@@ -5,8 +5,9 @@ import Link from 'next/link'
 import { type MouseEvent, useEffect, useRef } from 'react'
 import { ButtonLink } from '@/components/ui/ButtonLink'
 import { IconButton } from '@/components/ui/IconButton'
-import { ROUTES, toSection } from '@/lib/routes'
+import { ROUTES } from '@/lib/routes'
 import { t } from '@/texts/es'
+import { DemoRequestButton } from './DemoRequestButton'
 import { NAV_LINKS } from './nav-links'
 
 /** Same value as --breakpoint-xl: from here on the header shows the links. */
@@ -65,9 +66,7 @@ export function MobileMenu() {
             <ButtonLink href={ROUTES.login} onClick={close} fullWidth>
               {t.landing.actions.signIn}
             </ButtonLink>
-            <ButtonLink href={toSection('demo')} onClick={close} variant="secondary" fullWidth>
-              {t.landing.actions.requestDemo}
-            </ButtonLink>
+            <DemoRequestButton onClick={close} variant="secondary" fullWidth />
           </div>
         </div>
       </dialog>

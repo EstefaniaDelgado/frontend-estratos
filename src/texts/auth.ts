@@ -13,8 +13,6 @@ export const auth = {
     password: 'Contraseña',
   },
   errors: {
-    emailRequired: 'Escribe tu correo',
-    emailInvalid: 'Escribe un correo válido',
     passwordRequired: 'Escribe tu contraseña',
     invalidCredentials: 'El correo o la contraseña no coinciden. Revísalos e inténtalo de nuevo.',
     unexpected: 'No pudimos iniciar sesión. Vuelve a intentarlo en unos minutos.',

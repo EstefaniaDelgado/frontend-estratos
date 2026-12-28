@@ -1,13 +1,8 @@
 import { z } from 'zod'
+import { emailSchema } from '@/lib/email-schema'
 import { t } from '@/texts/es'
 
 const { errors } = t.auth
-
-export const emailSchema = z
-  .string()
-  .trim()
-  .min(1, { error: errors.emailRequired, abort: true })
-  .pipe(z.email({ error: errors.emailInvalid }))
 
 // The password rules are only checked when creating it: here an old one must still work.
 export const loginSchema = z.object({

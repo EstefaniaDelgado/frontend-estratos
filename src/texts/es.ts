@@ -11,6 +11,10 @@ export const t = {
     menu: 'Menú',
     main: 'Principal',
   },
+  validation: {
+    emailRequired: 'Escribe tu correo',
+    emailInvalid: 'Escribe un correo válido',
+  },
   comingSoon: 'Esta pantalla estará disponible pronto.',
   resources: {
     water: 'Agua',
