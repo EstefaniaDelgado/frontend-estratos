@@ -313,6 +313,18 @@
   );
 }
 
+/* For content that cannot change with a token, such as a photo per theme. */
+@utility theme-light-only {
+  [data-theme='dark'] & {
+    display: none;
+  }
+}
+@utility theme-dark-only {
+  :root:not([data-theme='dark']) & {
+    display: none;
+  }
+}
+
 /* Keeps the hero text readable over the photo, and fades out towards the bottom. */
 @utility hero-veil {
   background-image: linear-gradient(

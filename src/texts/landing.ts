@@ -15,7 +15,8 @@ export const landing = {
     title: 'Monitorea lo que importa, en',
     titleHighlight: 'tiempo real',
     description: 'Agua, gas y energía conectados en una sola plataforma.',
-    image: 'Medidores, ciudad y panel de Stratos',
+    image:
+      'Medidores con señal inalámbrica, ciudad con vegetación, nodos de agua, gas y energía y el panel de Stratos',
   },
   benefits: {
     readings: {

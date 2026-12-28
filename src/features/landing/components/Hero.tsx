@@ -1,22 +1,23 @@
 import { ArrowRight } from 'lucide-react'
 import { ButtonLink } from '@/components/ui/ButtonLink'
 import { Eyebrow } from '@/components/ui/Eyebrow'
-import { ImagePlaceholder } from '@/components/ui/ImagePlaceholder'
 import { cn } from '@/lib/cn'
 import { ROUTES, toSection } from '@/lib/routes'
 import { t } from '@/texts/es'
+import { HeroImage } from './HeroImage'
 import { CONTAINER } from './Section'
 
 const { hero, actions } = t.landing
 
-/** Below 1024px the image goes under the text; from there on it is the background. */
+/** Below 1024px the image goes under the text; from there on it is the background,
+ * 576px high at 1440px and a little more on bigger screens so the photo is not cut. */
 export function Hero() {
   return (
-    <section className="relative flex flex-col gap-8 lg:block lg:h-144 lg:overflow-hidden">
+    <section className="relative flex flex-col gap-8 lg:block lg:h-[clamp(36rem,40vw,45rem)] lg:overflow-hidden">
       <div className={cn(CONTAINER, 'relative z-1 pt-6 lg:pt-10')}>
         <div className="flex max-w-150 flex-col gap-5">
           <Eyebrow>{hero.eyebrow}</Eyebrow>
-          <h1 className="text-display-sm md:text-display-md xl:text-display">
+          <h1 className="text-display-sm md:text-display-md lg:max-w-110 xl:max-w-none xl:text-display">
             {hero.title} <span className="block text-accent">{hero.titleHighlight}</span>
           </h1>
           <p className="max-w-107.5 text-subtitle md:text-lead">{hero.description}</p>
@@ -32,7 +33,7 @@ export function Hero() {
         </div>
       </div>
       <div className="lg:absolute lg:inset-0">
-        <ImagePlaceholder label={hero.image} className="h-70 w-full lg:h-full lg:pl-[50%]" />
+        <HeroImage />
         <div aria-hidden className="absolute inset-y-0 left-0 hidden w-170 hero-veil lg:block" />
       </div>
     </section>
