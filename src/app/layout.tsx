@@ -1,7 +1,8 @@
 import type { Metadata } from 'next'
 import { Figtree } from 'next/font/google'
 import { SkipLink } from '@/components/layout/SkipLink'
-import { ThemeProvider } from '@/components/layout/ThemeProvider'
+import { ThemeSync } from '@/components/layout/ThemeSync'
+import { THEME_SCRIPT } from '@/lib/theme'
 import { t } from '@/texts/es'
 import './globals.css'
 
@@ -32,10 +33,10 @@ export default function RootLayout({ children }: LayoutProps<'/'>) {
       suppressHydrationWarning
     >
       <body>
-        <ThemeProvider>
-          <SkipLink />
-          {children}
-        </ThemeProvider>
+        <script dangerouslySetInnerHTML={{ __html: THEME_SCRIPT }} />
+        <ThemeSync />
+        <SkipLink />
+        {children}
       </body>
     </html>
   )

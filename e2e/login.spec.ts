@@ -1,12 +1,14 @@
 import AxeBuilder from '@axe-core/playwright'
 import { expect, test } from '@playwright/test'
+import { setHourOf } from './helpers'
 
 test('goes from the landing to the dashboard', async ({ page }) => {
   await page.goto('/')
   await page.getByRole('main').getByRole('link', { name: 'Iniciar sesión' }).click()
   await expect(page.getByRole('heading', { level: 1, name: 'Bienvenido' })).toBeVisible()
 
-  await page.getByLabel('Correo electrónico').fill('demo@stratos.com')
+  // By role: Next keeps the landing page hidden, and its form has an email too.
+  await page.getByRole('textbox', { name: 'Correo electrónico' }).fill('demo@stratos.com')
   await page.getByLabel('Contraseña', { exact: true }).fill('Stratos2026')
   await page.keyboard.press('Enter')
 
@@ -48,9 +50,8 @@ test('fits every width of the design', async ({ page }) => {
 
 for (const theme of ['light', 'dark'] as const) {
   test.describe(`theme: ${theme}`, () => {
-    test.use({ colorScheme: theme })
-
     test('has no accessibility issues, also with errors', async ({ page }) => {
+      await setHourOf(page, theme)
       await page.goto('/login')
       expect((await new AxeBuilder({ page }).analyze()).violations).toEqual([])
 

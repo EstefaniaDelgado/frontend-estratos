@@ -1,11 +1,11 @@
 import AxeBuilder from '@axe-core/playwright'
 import { expect, test } from '@playwright/test'
+import { setHourOf } from './helpers'
 
 for (const theme of ['light', 'dark'] as const) {
   test.describe(`design system: ${theme}`, () => {
-    test.use({ colorScheme: theme })
-
     test('components have no accessibility issues and fit the screen', async ({ page }) => {
+      await setHourOf(page, theme)
       await page.goto('/ui')
       await expect(page.locator('html')).toHaveAttribute('data-theme', theme)
 
