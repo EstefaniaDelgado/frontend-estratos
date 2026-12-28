@@ -6,7 +6,7 @@ test('landing loads in Spanish, without public sign-up or console errors', async
   page.on('console', (message) => message.type() === 'error' && errors.push(message.text()))
   await page.goto('/')
 
-  await expect(page.locator('html')).toHaveAttribute('lang', 'es')
+  await expect(page.locator('html')).toHaveAttribute('lang', 'es-MX')
   await expect(page.getByRole('heading', { level: 1 })).toHaveText(
     'Monitorea lo que importa, en tiempo real',
   )

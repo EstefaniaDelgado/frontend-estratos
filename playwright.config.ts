@@ -10,7 +10,7 @@ export default defineConfig({
   reporter: 'list',
   use: {
     baseURL: `http://localhost:${PORT}`,
-    locale: 'es-CO',
+    locale: 'es-MX',
     trace: 'retain-on-failure',
   },
   projects: [

@@ -18,7 +18,7 @@ export const metadata: Metadata = {
     title: t.meta.title,
     description: t.meta.description,
     siteName: t.brand.name,
-    locale: 'es_CO',
+    locale: 'es_MX',
     type: 'website',
   },
 }
@@ -27,7 +27,7 @@ export default function RootLayout({ children }: LayoutProps<'/'>) {
   return (
     // The theme attribute is set before hydration, so it never matches the server HTML.
     <html
-      lang="es"
+      lang="es-MX"
       className={figtree.variable}
       data-scroll-behavior="smooth"
       suppressHydrationWarning
