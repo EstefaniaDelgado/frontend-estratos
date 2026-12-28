@@ -134,3 +134,38 @@ test('search engines only find the landing page', async ({ request }) => {
   expect(sitemap.match(/<loc>.*?<\/loc>/g)).toEqual(['<loc>https://stratos-iot.com</loc>'])
   expect(robots).toContain('Disallow: /dashboard')
 })
+
+for (const theme of ['light', 'dark'] as const) {
+  test(`only downloads the photos of the ${theme} theme`, async ({ page, isMobile }) => {
+    const photos = new Set<string>()
+    page.on('request', (request) => {
+      const name = /(?:hero|dashboard|sector)-[a-z]+-(?:light|dark)/.exec(request.url())
+      if (name) photos.add(name[0])
+    })
+    await setHourOf(page, theme)
+    await page.goto('/')
+
+    const sectors = page.locator('#sectores img:visible')
+    await expect(sectors).toHaveCount(4)
+    const photosInView = [
+      page.getByRole('img', { name: /^Medidores con señal/ }),
+      page.getByRole('img', { name: /^Panel de control/ }),
+      ...(await sectors.all()),
+    ]
+    for (const photo of photosInView) {
+      await photo.scrollIntoViewIfNeeded()
+      await expect
+        .poll(() => photo.evaluate((img: HTMLImageElement) => img.complete && img.naturalWidth))
+        .toBeGreaterThan(0)
+    }
+    const shape = isMobile ? 'mobile' : 'desktop'
+    expect([...photos].sort()).toEqual([
+      `dashboard-${shape}-${theme}`,
+      `hero-${shape}-${theme}`,
+      `sector-companies-${theme}`,
+      `sector-industry-${theme}`,
+      `sector-properties-${theme}`,
+      `sector-residential-${theme}`,
+    ])
+  })
+}

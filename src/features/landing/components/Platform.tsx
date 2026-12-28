@@ -1,5 +1,9 @@
 import { ArrowRight } from 'lucide-react'
-import { ImagePlaceholder } from '@/components/ui/ImagePlaceholder'
+import desktopDark from '@/assets/landing/dashboard-desktop-dark.webp'
+import desktopLight from '@/assets/landing/dashboard-desktop-light.webp'
+import mobileDark from '@/assets/landing/dashboard-mobile-dark.webp'
+import mobileLight from '@/assets/landing/dashboard-mobile-light.webp'
+import { ThemedPicture } from '@/components/ui/ThemedPicture'
 import { LANDING_SECTIONS } from '@/lib/routes'
 import { t } from '@/texts/es'
 import { CheckList } from './CheckList'
@@ -23,7 +27,15 @@ export function Platform() {
       </div>
       <div className="rounded-card shadow-float">
         <div className="rounded-card glass p-3">
-          <ImagePlaceholder label={image} className="aspect-square w-full rounded-filter" />
+          <ThemedPicture
+            alt={image}
+            light={{ mobile: mobileLight, desktop: desktopLight }}
+            dark={{ mobile: mobileDark, desktop: desktopDark }}
+            mobileSizes="calc(100vw - 4rem)"
+            desktopSizes="(min-width: 1440px) 780px, (min-width: 1024px) 60vw, 92vw"
+            // The shape is fixed so the page does not move when the theme changes.
+            className="aspect-[532/1156] w-full rounded-filter object-cover object-top md:aspect-square"
+          />
         </div>
       </div>
     </Section>
