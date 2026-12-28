@@ -3,7 +3,7 @@ import { t } from '@/texts/es'
 
 const SIZES = {
   md: 'w-40 md:w-50',
-  lg: 'w-55',
+  lg: 'w-55 justify-center',
 } as const
 
 type LogoProps = {

@@ -1,12 +1,13 @@
 import AxeBuilder from '@axe-core/playwright'
 import { expect, test } from '@playwright/test'
+import { setHourOf } from './helpers'
 
 test('landing loads in Spanish, without public sign-up or console errors', async ({ page }) => {
   const errors: string[] = []
   page.on('console', (message) => message.type() === 'error' && errors.push(message.text()))
   await page.goto('/')
 
-  await expect(page.locator('html')).toHaveAttribute('lang', 'es')
+  await expect(page.locator('html')).toHaveAttribute('lang', 'es-MX')
   await expect(page.getByRole('heading', { level: 1 })).toHaveText(
     'Monitorea lo que importa, en tiempo real',
   )
@@ -92,4 +93,44 @@ test.describe('menu below 1200px', () => {
     await page.setViewportSize({ width: 1440, height: 900 })
     await expect(menu).toBeHidden()
   })
+})
+
+for (const theme of ['light', 'dark'] as const) {
+  test(`demo request (${theme}): opens, warns, is sent and starts again`, async ({ page }) => {
+    await setHourOf(page, theme)
+    await page.goto('/')
+    const open = page.getByRole('main').getByRole('button', { name: 'Solicitar demostración' })
+    const dialog = page.getByRole('dialog', { name: 'Solicita una demostración' })
+
+    await open.last().click()
+    await dialog.getByRole('button', { name: 'Enviar solicitud' }).click()
+    await expect(dialog.getByText('Escribe tu nombre')).toBeVisible()
+    expect((await new AxeBuilder({ page }).analyze()).violations).toEqual([])
+
+    // Closing by mistake does not lose what was written.
+    await dialog.getByLabel('Nombre').fill('Ana Ruiz')
+    await page.keyboard.press('Escape')
+    await open.last().click()
+    await expect(dialog.getByLabel('Nombre')).toHaveValue('Ana Ruiz')
+
+    await dialog.getByLabel('Empresa').fill('Torre Norte')
+    await dialog.getByLabel('Correo electrónico').fill('ana@empresa.com')
+    await dialog.getByRole('button', { name: 'Enviar solicitud' }).click()
+
+    const sent = page.getByRole('dialog', { name: 'Recibimos tu solicitud' })
+    await expect(sent.getByRole('heading')).toBeFocused()
+    expect((await new AxeBuilder({ page }).analyze()).violations).toEqual([])
+
+    await sent.getByRole('button', { name: 'Cerrar' }).last().click()
+    await open.last().click()
+    await expect(dialog.getByLabel('Nombre')).toHaveValue('')
+  })
+}
+
+test('search engines only find the landing page', async ({ request }) => {
+  const sitemap = await (await request.get('/sitemap.xml')).text()
+  const robots = await (await request.get('/robots.txt')).text()
+
+  expect(sitemap.match(/<loc>.*?<\/loc>/g)).toEqual(['<loc>https://stratos-iot.com</loc>'])
+  expect(robots).toContain('Disallow: /dashboard')
 })

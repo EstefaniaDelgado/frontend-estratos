@@ -1,6 +1,6 @@
-import { Button } from '@/components/ui/Button'
 import { LANDING_SECTIONS } from '@/lib/routes'
 import { t } from '@/texts/es'
+import { DemoRequestButton } from './DemoRequestButton'
 import { Section } from './Section'
 
 const { title, description } = t.landing.closing
@@ -13,10 +13,7 @@ export function ClosingBanner() {
           <h2 className="text-heading-section-sm md:text-heading-page">{title}</h2>
           <p className="text-subtitle">{description}</p>
         </div>
-        {/* TODO: no destination yet. The client has to define it (form, email or calendar). */}
-        <Button variant="inverse" size="lg" className="shrink-0">
-          {t.landing.actions.requestDemo}
-        </Button>
+        <DemoRequestButton variant="inverse" size="lg" className="shrink-0" />
       </div>
     </Section>
   )
