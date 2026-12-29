@@ -1,0 +1,1 @@
+Stratos: monitorea agua, gas y energía en tiempo real, con el panel de la plataforma

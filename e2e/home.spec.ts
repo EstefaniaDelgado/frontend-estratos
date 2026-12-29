@@ -159,6 +159,26 @@ test('search engines only find the landing page', async ({ request }) => {
   expect(robots).toContain('Disallow: /dashboard')
 })
 
+test('has icons and an image to share', async ({ page, request }) => {
+  await page.goto('/')
+  const urls = [
+    await page.locator('link[rel="icon"][type="image/svg+xml"]').getAttribute('href'),
+    await page.locator('link[rel="apple-touch-icon"]').getAttribute('href'),
+    await page.locator('meta[property="og:image"]').getAttribute('content'),
+  ]
+  for (const url of [...urls, '/favicon.ico']) {
+    // The image to share has the address of the public site.
+    const { pathname, search } = new URL(url!, page.url())
+    const response = await request.get(pathname + search)
+    expect(response.status(), pathname).toBe(200)
+    expect(response.headers()['content-type']).toContain('image/')
+  }
+  await expect(page.locator('meta[name="twitter:card"]')).toHaveAttribute(
+    'content',
+    'summary_large_image',
+  )
+})
+
 test('the logo does not touch the buttons of the header on small phones', async ({ page }) => {
   await page.setViewportSize({ width: 320, height: 700 })
   for (const path of ['/', '/login']) {
