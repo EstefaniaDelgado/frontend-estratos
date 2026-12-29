@@ -159,6 +159,17 @@ test('search engines only find the landing page', async ({ request }) => {
   expect(robots).toContain('Disallow: /dashboard')
 })
 
+test('the logo does not touch the buttons of the header on small phones', async ({ page }) => {
+  await page.setViewportSize({ width: 320, height: 700 })
+  for (const path of ['/', '/login']) {
+    await page.goto(path)
+    const header = page.locator('header')
+    const logo = await header.getByRole('img', { name: 'Stratos' }).boundingBox()
+    const button = await header.getByRole('button').first().boundingBox()
+    expect(logo!.x + logo!.width).toBeLessThan(button!.x)
+  }
+})
+
 test('tablets have their own hero photo', async ({ page }) => {
   await setHourOf(page, 'light')
   const photo = page.getByRole('img', { name: /^Medidores con señal/ })

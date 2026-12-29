@@ -1,9 +1,12 @@
+import Image from 'next/image'
+import logoDark from '@/assets/brand/logo-dark.svg'
+import logoLight from '@/assets/brand/logo-light.svg'
 import { cn } from '@/lib/cn'
 import { t } from '@/texts/es'
 
 const SIZES = {
   md: 'w-40 md:w-50',
-  lg: 'w-55 justify-center',
+  lg: 'w-55',
 } as const
 
 type LogoProps = {
@@ -11,19 +14,16 @@ type LogoProps = {
   size?: keyof typeof SIZES
 }
 
-/**
- * Provisional wordmark until the logo files arrive. It already takes the space of the final
- * logo (384 × 70), which needs one version per theme.
- */
+/** One file per theme: the letters are navy on light and white on dark. It shrinks if it does not fit. */
 export function Logo({ size = 'md' }: LogoProps) {
   return (
-    <span
-      className={cn(
-        'flex aspect-384/70 items-center text-[2rem] leading-none font-extrabold tracking-tight text-fg',
-        SIZES[size],
-      )}
-    >
-      {t.brand.name}
+    <span className={cn('block max-w-full', SIZES[size])}>
+      <span className="block theme-light-only">
+        <Image src={logoLight} alt={t.brand.name} className="h-auto w-full" />
+      </span>
+      <span className="block theme-dark-only">
+        <Image src={logoDark} alt={t.brand.name} className="h-auto w-full" />
+      </span>
     </span>
   )
 }
