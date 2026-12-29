@@ -44,6 +44,7 @@
   /* Elevation and page glow */
   --elevation-card: 0 16px 40px rgb(80 96 210 / 0.14), inset 0 1px 0 rgb(255 255 255 / 0.9);
   --veil: 238 241 254;
+  --node-halo: 0 0 0 8px var(--accent-soft), 0 0 30px rgb(75 110 255 / 0.5);
   --glow-1: rgb(128 160 255 / 0.38);
   --glow-2: rgb(176 140 255 / 0.34);
   --glow-3: rgb(140 190 255 / 0.32);
@@ -126,7 +127,6 @@
 
   --shadow-*: initial;
   --shadow-card: var(--elevation-card);
-  --shadow-node: 0 0 0 8px var(--accent-soft), 0 0 30px rgb(75 110 255 / 0.5);
   --shadow-halo-accent: 0 0 0 4px color-mix(in srgb, var(--accent) 16%, transparent);
   --shadow-halo-danger: 0 0 0 4px color-mix(in srgb, var(--danger-line) 14%, transparent);
 }
@@ -337,13 +337,53 @@
   mask-image: linear-gradient(180deg, #000 62%, transparent 80%);
 }
 
-/* Line with the resource colors. Set --line-angle to 180deg to draw it vertically. */
-@utility bg-resource-line {
-  background-image: linear-gradient(
-    var(--line-angle, 90deg),
-    var(--color-water),
-    var(--color-gas),
-    var(--color-energy),
-    var(--brand-green)
+/*
+ * Line with the resource colors, which travel along it. It goes inside a box with
+ * `relative overflow-hidden`: it is twice as long and repeats the colors, so the loop has no jump.
+ * Horizontal by default; `resource-flow-y` draws it downwards.
+ */
+@utility resource-flow-x {
+  --flow-angle: 90deg;
+  --flow-to: 50% 0;
+  inset: 0 0 0 -100%;
+}
+@utility resource-flow-y {
+  --flow-angle: 180deg;
+  --flow-to: 0 50%;
+  inset: -100% 0 0 0;
+}
+@utility resource-flow {
+  position: absolute;
+  background-image: repeating-linear-gradient(
+    var(--flow-angle),
+    var(--color-water) 0,
+    var(--color-gas) 12.5%,
+    var(--color-energy) 25%,
+    var(--brand-green) 37.5%,
+    var(--color-water) 50%
   );
+  animation: resource-flow 6s linear infinite;
+}
+@keyframes resource-flow {
+  to {
+    translate: var(--flow-to);
+  }
+}
+
+/* Halo of a node that breathes. Set --halo-delay to make several of them follow each other. */
+@utility node-halo {
+  position: relative;
+  &::before {
+    content: '';
+    position: absolute;
+    inset: -2px;
+    border-radius: inherit;
+    box-shadow: var(--node-halo);
+    animation: node-halo 2.4s ease-in-out var(--halo-delay, 0s) infinite;
+  }
+}
+@keyframes node-halo {
+  50% {
+    opacity: 0.25;
+  }
 }
