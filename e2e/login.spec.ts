@@ -64,3 +64,16 @@ for (const theme of ['light', 'dark'] as const) {
     })
   })
 }
+
+for (const theme of ['light', 'dark'] as const) {
+  test(`shows the product photo of the ${theme} theme`, async ({ page }) => {
+    await page.setViewportSize({ width: 1440, height: 900 })
+    await setHourOf(page, theme)
+    await page.goto('/login')
+    const photo = page.getByRole('img', { name: /^Panel de Stratos/ })
+    await expect(photo).toHaveCount(1)
+    await expect
+      .poll(() => photo.evaluate((img: HTMLImageElement) => img.naturalWidth && img.currentSrc))
+      .toContain(`product-${theme}`)
+  })
+}

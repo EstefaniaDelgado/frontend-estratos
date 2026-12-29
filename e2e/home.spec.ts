@@ -127,12 +127,88 @@ for (const theme of ['light', 'dark'] as const) {
   })
 }
 
+for (const width of [360, 1440]) {
+  test(`demo request closes with its button and the backdrop at ${width}px`, async ({ page }) => {
+    await page.setViewportSize({ width, height: 900 })
+    await page.goto('/')
+    const open = page.getByRole('main').getByRole('button', { name: 'Solicitar demostración' })
+    const dialog = page.getByRole('dialog', { name: 'Solicita una demostración' })
+
+    await open.last().click()
+    await dialog.getByRole('button', { name: 'Cerrar' }).click()
+    await expect(dialog).toBeHidden()
+
+    // Selecting text and releasing outside keeps it open.
+    await open.last().click()
+    await dialog.getByLabel('Nombre').hover()
+    await page.mouse.down()
+    await page.mouse.move(5, 5)
+    await page.mouse.up()
+    await expect(dialog).toBeVisible()
+
+    await page.mouse.click(5, 5)
+    await expect(dialog).toBeHidden()
+  })
+}
+
 test('search engines only find the landing page', async ({ request }) => {
   const sitemap = await (await request.get('/sitemap.xml')).text()
   const robots = await (await request.get('/robots.txt')).text()
 
   expect(sitemap.match(/<loc>.*?<\/loc>/g)).toEqual(['<loc>https://stratos-iot.com</loc>'])
   expect(robots).toContain('Disallow: /dashboard')
+})
+
+test('has icons and an image to share', async ({ page, request }) => {
+  await page.goto('/')
+  const urls = [
+    await page.locator('link[rel="icon"][type="image/svg+xml"]').getAttribute('href'),
+    await page.locator('link[rel="apple-touch-icon"]').getAttribute('href'),
+    await page.locator('meta[property="og:image"]').getAttribute('content'),
+  ]
+  for (const url of [...urls, '/favicon.ico']) {
+    // The image to share has the address of the public site.
+    const { pathname, search } = new URL(url!, page.url())
+    const response = await request.get(pathname + search)
+    expect(response.status(), pathname).toBe(200)
+    expect(response.headers()['content-type']).toContain('image/')
+  }
+  await expect(page.locator('meta[name="twitter:card"]')).toHaveAttribute(
+    'content',
+    'summary_large_image',
+  )
+})
+
+test('the logo does not touch the buttons of the header on small phones', async ({ page }) => {
+  await page.setViewportSize({ width: 320, height: 700 })
+  for (const path of ['/', '/login']) {
+    await page.goto(path)
+    const header = page.locator('header')
+    const logo = await header.getByRole('img', { name: 'Stratos' }).boundingBox()
+    const button = await header.getByRole('button').first().boundingBox()
+    expect(logo!.x + logo!.width).toBeLessThan(button!.x)
+  }
+})
+
+test('tablets have their own hero photo', async ({ page }) => {
+  await setHourOf(page, 'light')
+  const photo = page.getByRole('img', { name: /^Medidores con señal/ })
+  for (const [width, name] of [
+    [768, 'hero-tablet-light'],
+    [1024, 'hero-tablet-light'],
+    [1025, 'hero-desktop-light'],
+  ] as const) {
+    await page.setViewportSize({ width, height: 900 })
+    await page.goto('/')
+    await expect
+      .poll(() => photo.evaluate((img: HTMLImageElement) => img.currentSrc))
+      .toContain(name)
+  }
+
+  // The tall hero of the phones must not reach bigger screens.
+  await page.setViewportSize({ width: 1440, height: 900 })
+  const hero = page.locator('section').filter({ has: page.locator('h1') })
+  expect((await hero.boundingBox())?.height).toBe(576)
 })
 
 for (const theme of ['light', 'dark'] as const) {
