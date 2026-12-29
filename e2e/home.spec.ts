@@ -127,6 +127,30 @@ for (const theme of ['light', 'dark'] as const) {
   })
 }
 
+for (const width of [360, 1440]) {
+  test(`demo request closes with its button and the backdrop at ${width}px`, async ({ page }) => {
+    await page.setViewportSize({ width, height: 900 })
+    await page.goto('/')
+    const open = page.getByRole('main').getByRole('button', { name: 'Solicitar demostración' })
+    const dialog = page.getByRole('dialog', { name: 'Solicita una demostración' })
+
+    await open.last().click()
+    await dialog.getByRole('button', { name: 'Cerrar' }).click()
+    await expect(dialog).toBeHidden()
+
+    // Selecting text and releasing outside keeps it open.
+    await open.last().click()
+    await dialog.getByLabel('Nombre').hover()
+    await page.mouse.down()
+    await page.mouse.move(5, 5)
+    await page.mouse.up()
+    await expect(dialog).toBeVisible()
+
+    await page.mouse.click(5, 5)
+    await expect(dialog).toBeHidden()
+  })
+}
+
 test('search engines only find the landing page', async ({ request }) => {
   const sitemap = await (await request.get('/sitemap.xml')).text()
   const robots = await (await request.get('/robots.txt')).text()

@@ -1,7 +1,7 @@
 'use client'
 
 import { CircleCheck, X } from 'lucide-react'
-import { useEffect, useRef, useState } from 'react'
+import { type MouseEvent, useEffect, useRef, useState } from 'react'
 import { Button } from '@/components/ui/Button'
 import { IconButton } from '@/components/ui/IconButton'
 import { IconTile } from '@/components/ui/IconTile'
@@ -16,7 +16,11 @@ const TITLE_ID = `${DEMO_REQUEST_DIALOG_ID}-titulo`
 export function DemoRequestDialog() {
   const dialogRef = useRef<HTMLDialogElement>(null)
   const [isSent, setIsSent] = useState(false)
+  const pressedBackdrop = useRef(false)
   const close = () => dialogRef.current?.close()
+
+  // The content covers the whole dialog, so an event on the dialog itself is on the backdrop.
+  const isBackdrop = (event: MouseEvent) => event.target === event.currentTarget
 
   return (
     <dialog
@@ -24,10 +28,23 @@ export function DemoRequestDialog() {
       id={DEMO_REQUEST_DIALOG_ID}
       aria-labelledby={TITLE_ID}
       onClose={() => setIsSent(false)}
+      // Selecting text and releasing outside must not close it: the press has to start there too.
+      onMouseDown={(event) => {
+        pressedBackdrop.current = isBackdrop(event)
+      }}
+      onClick={(event) => {
+        if (pressedBackdrop.current && isBackdrop(event)) close()
+      }}
       className="m-auto w-full max-w-145 rounded-card bg-solid text-fg shadow-float backdrop:bg-[rgb(12_11_36/0.55)] max-md:max-w-[calc(100vw-1.5rem)]"
     >
       <div className="flex flex-col p-5 md:p-8">
-        <IconButton icon={X} label={texts.close} onClick={close} className="-mb-11 self-end" />
+        {/* Relative keeps it above the title, which shares its row and would take the clicks. */}
+        <IconButton
+          icon={X}
+          label={texts.close}
+          onClick={close}
+          className="relative -mb-11 self-end"
+        />
         {isSent ? (
           <DemoRequestSent onClose={close} />
         ) : (
