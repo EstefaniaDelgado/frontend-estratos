@@ -6,7 +6,7 @@ import { MAIN_CONTENT_ID } from '@/lib/routes'
 
 export default function AuthLayout({ children }: { children: ReactNode }) {
   return (
-    <div className="flex min-h-dvh flex-col">
+    <div className="mx-auto flex min-h-dvh w-full max-w-360 flex-col">
       <AuthHeader />
       <div className="flex flex-1 gap-6 px-3 pb-6 md:px-6">
         <ProductPanel />
