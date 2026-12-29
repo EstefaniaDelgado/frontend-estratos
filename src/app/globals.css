@@ -330,11 +330,17 @@
   background-image: linear-gradient(
     90deg,
     rgb(var(--veil) / 0.94) 0,
-    rgb(var(--veil) / 0.88) 440px,
-    rgb(var(--veil) / 0.55) 560px,
+    rgb(var(--veil) / 0.88) 65%,
+    rgb(var(--veil) / 0.55) 82%,
     rgb(var(--veil) / 0) 100%
   );
   mask-image: linear-gradient(180deg, #000 62%, transparent 80%);
+}
+
+/* Same for phones: a light panel only behind the text, so the photo is still seen. */
+@utility hero-panel {
+  background-color: rgb(var(--veil) / 0.5);
+  backdrop-filter: blur(6px);
 }
 
 /*

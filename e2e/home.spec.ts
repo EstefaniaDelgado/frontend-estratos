@@ -159,6 +159,27 @@ test('search engines only find the landing page', async ({ request }) => {
   expect(robots).toContain('Disallow: /dashboard')
 })
 
+test('tablets have their own hero photo', async ({ page }) => {
+  await setHourOf(page, 'light')
+  const photo = page.getByRole('img', { name: /^Medidores con señal/ })
+  for (const [width, name] of [
+    [768, 'hero-tablet-light'],
+    [1024, 'hero-tablet-light'],
+    [1025, 'hero-desktop-light'],
+  ] as const) {
+    await page.setViewportSize({ width, height: 900 })
+    await page.goto('/')
+    await expect
+      .poll(() => photo.evaluate((img: HTMLImageElement) => img.currentSrc))
+      .toContain(name)
+  }
+
+  // The tall hero of the phones must not reach bigger screens.
+  await page.setViewportSize({ width: 1440, height: 900 })
+  const hero = page.locator('section').filter({ has: page.locator('h1') })
+  expect((await hero.boundingBox())?.height).toBe(576)
+})
+
 for (const theme of ['light', 'dark'] as const) {
   test(`only downloads the photos of the ${theme} theme`, async ({ page, isMobile }) => {
     const photos = new Set<string>()
