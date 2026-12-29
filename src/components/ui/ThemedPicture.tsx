@@ -3,6 +3,9 @@ import { getImageProps, type StaticImageData } from 'next/image'
 /** Same value as --breakpoint-md. */
 const DESKTOP_QUERY = '(min-width: 768px)'
 
+/** The photos show the dashboard, and its small text looks blurry with the default 75. */
+const QUALITY = 90
+
 type Photo = { mobile: StaticImageData; desktop: StaticImageData }
 
 type PictureProps = {
@@ -41,7 +44,12 @@ function Picture({
   className,
 }: Photo & PictureProps) {
   // Lazy, because the browser does not download the lazy images of the hidden theme.
-  const common = { alt, loading: 'lazy', fetchPriority: isMain ? 'high' : undefined } as const
+  const common = {
+    alt,
+    loading: 'lazy',
+    fetchPriority: isMain ? 'high' : undefined,
+    quality: QUALITY,
+  } as const
   const { props: source } = getImageProps({ ...common, src: desktop, sizes: desktopSizes })
   const { props: image } = getImageProps({ ...common, src: mobile, sizes: mobileSizes })
 
