@@ -1,0 +1,39 @@
+# Producción: solo la web. HTTPS y la API están en el compose de stratos-backend.
+#
+#   cp .env.production.example .env     # y completar los valores
+#   docker network create stratos-edge  # una vez, si no existe
+#   docker compose -f compose.prod.yaml up -d --build
+#
+# No publica puertos: Caddy la alcanza como stratos-web:3000 por la red compartida.
+name: stratos-web
+
+services:
+  web:
+    build:
+      context: .
+      args:
+        NEXT_PUBLIC_API_URL: ${NEXT_PUBLIC_API_URL:?define NEXT_PUBLIC_API_URL en .env}
+    image: stratos-web:latest
+    restart: unless-stopped
+    networks:
+      edge:
+        aliases:
+          - stratos-web
+    mem_limit: 512m
+    healthcheck:
+      test:
+        [
+          'CMD',
+          'node',
+          '-e',
+          "fetch('http://127.0.0.1:3000/login').then((r) => process.exit(r.ok ? 0 : 1)).catch(() => process.exit(1))",
+        ]
+      interval: 15s
+      timeout: 5s
+      retries: 5
+      start_period: 20s
+
+networks:
+  edge:
+    name: stratos-edge
+    external: true
