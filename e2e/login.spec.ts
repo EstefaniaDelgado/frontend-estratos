@@ -1,23 +1,37 @@
 import AxeBuilder from '@axe-core/playwright'
 import { expect, test } from '@playwright/test'
-import { setHourOf } from './helpers'
+import { fakeApi, PASSWORD, setHourOf } from './helpers'
 
-test('goes from the landing to the dashboard', async ({ page }) => {
+test('signs in from the landing and signs out from the dashboard', async ({ page }) => {
+  await fakeApi(page)
   await page.goto('/')
   await page.getByRole('main').getByRole('link', { name: 'Iniciar sesión' }).click()
   await expect(page.getByRole('heading', { level: 1, name: 'Bienvenido' })).toBeVisible()
 
   // By role: Next keeps the landing page hidden, and its form has an email too.
-  await page.getByRole('textbox', { name: 'Correo electrónico' }).fill('demo@stratos.com')
-  await page.getByLabel('Contraseña', { exact: true }).fill('Stratos2026')
+  await page.getByRole('textbox', { name: 'Correo electrónico' }).fill('ana@empresa.com')
+  await page.getByLabel('Contraseña', { exact: true }).fill(PASSWORD)
   await page.keyboard.press('Enter')
 
   await expect(page).toHaveURL('/dashboard')
   await expect(page.getByRole('heading', { level: 1, name: 'Vista general' })).toBeVisible()
 
+  await page.getByRole('button', { name: 'Mi cuenta' }).click()
+  await page.getByRole('group', { name: 'Mi cuenta' }).getByText('Cerrar sesión').click()
+  await expect(page).toHaveURL('/login')
+
+  // The back button does not bring the closed session back.
   await page.goBack()
-  await expect(page.getByLabel('Contraseña', { exact: true })).toHaveValue('')
-  await expect(page.getByRole('button', { name: 'Iniciar sesión' })).toBeVisible()
+  await expect(page.getByText('Ana', { exact: true })).toHaveCount(0)
+  await page.goto('/dashboard')
+  await expect(page).toHaveURL('/login')
+})
+
+test('who already has a session does not see the login', async ({ page }) => {
+  await fakeApi(page, { isSignedIn: true })
+  await page.goto('/login')
+
+  await expect(page).toHaveURL('/dashboard')
 })
 
 test('the form does not move when the field errors appear', async ({ page }) => {
@@ -52,6 +66,7 @@ for (const theme of ['light', 'dark'] as const) {
   test.describe(`theme: ${theme}`, () => {
     test('has no accessibility issues, also with errors', async ({ page }) => {
       await setHourOf(page, theme)
+      await fakeApi(page)
       await page.goto('/login')
       expect((await new AxeBuilder({ page }).analyze()).violations).toEqual([])
 

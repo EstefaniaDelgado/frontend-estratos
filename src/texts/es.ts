@@ -1,12 +1,10 @@
 import { auth } from './auth'
+import { dashboard } from './dashboard'
 import { landing } from './landing'
 
 export const t = {
   auth,
-  dashboard: {
-    title: 'Vista general',
-    signOut: 'Cerrar sesión',
-  },
+  dashboard,
   landing,
   nav: {
     skipToContent: 'Saltar al contenido',
