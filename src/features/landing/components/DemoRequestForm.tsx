@@ -6,6 +6,7 @@ import { Alert } from '@/components/ui/Alert'
 import { Button } from '@/components/ui/Button'
 import { Field } from '@/components/ui/Field'
 import { TextAreaField } from '@/components/ui/TextAreaField'
+import { getErrorMessage } from '@/lib/error-message'
 import { t } from '@/texts/es'
 import { sendDemoRequest } from '../api'
 import { demoRequestSchema, type DemoRequestValues } from '../schemas'
@@ -26,8 +27,8 @@ export function DemoRequestForm({ onSent }: { onSent: () => void }) {
   async function onSubmit(values: DemoRequestValues) {
     try {
       await sendDemoRequest(values)
-    } catch {
-      setError('root', { message: messages.unexpected })
+    } catch (error) {
+      setError('root', { message: getErrorMessage(error, messages.unexpected) })
       return
     }
     onSent()
@@ -44,6 +45,7 @@ export function DemoRequestForm({ onSent }: { onSent: () => void }) {
         <Field
           label={fields.name}
           autoComplete="name"
+          maxLength={100}
           readOnly={isSubmitting}
           error={errors.name?.message}
           {...register('name')}
@@ -51,6 +53,7 @@ export function DemoRequestForm({ onSent }: { onSent: () => void }) {
         <Field
           label={fields.company}
           autoComplete="organization"
+          maxLength={150}
           readOnly={isSubmitting}
           error={errors.company?.message}
           {...register('company')}
@@ -68,6 +71,7 @@ export function DemoRequestForm({ onSent }: { onSent: () => void }) {
           label={fields.phone}
           type="tel"
           autoComplete="tel"
+          maxLength={40}
           readOnly={isSubmitting}
           error={errors.phone?.message}
           {...register('phone')}

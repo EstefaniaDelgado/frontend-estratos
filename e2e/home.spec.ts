@@ -1,6 +1,6 @@
 import AxeBuilder from '@axe-core/playwright'
 import { expect, test } from '@playwright/test'
-import { setHourOf } from './helpers'
+import { fakeApi, setHourOf } from './helpers'
 
 test('landing loads in Spanish, without public sign-up or console errors', async ({ page }) => {
   const errors: string[] = []
@@ -98,6 +98,7 @@ test.describe('menu below 1200px', () => {
 for (const theme of ['light', 'dark'] as const) {
   test(`demo request (${theme}): opens, warns, is sent and starts again`, async ({ page }) => {
     await setHourOf(page, theme)
+    const calls = await fakeApi(page)
     await page.goto('/')
     const open = page.getByRole('main').getByRole('button', { name: 'Solicitar demostración' })
     const dialog = page.getByRole('dialog', { name: 'Solicita una demostración' })
@@ -119,6 +120,7 @@ for (const theme of ['light', 'dark'] as const) {
 
     const sent = page.getByRole('dialog', { name: 'Recibimos tu solicitud' })
     await expect(sent.getByRole('heading')).toBeFocused()
+    expect(calls).toEqual(['/demo-requests'])
     expect((await new AxeBuilder({ page }).analyze()).violations).toEqual([])
 
     await sent.getByRole('button', { name: 'Cerrar' }).last().click()
