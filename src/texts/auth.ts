@@ -11,13 +11,22 @@ export const auth = {
     email: 'Correo electrónico',
     emailPlaceholder: 'tucorreo@empresa.com',
     password: 'Contraseña',
+    newPassword: 'Nueva contraseña',
+    confirmation: 'Confirmar contraseña',
+    account: 'Cuenta',
   },
   errors: {
     passwordRequired: 'Escribe tu contraseña',
-    // Also covers a pending invitation without revealing if the email has an account.
+    // Also guides who was invited, without revealing if the email has an account.
     invalidCredentials:
       'El correo o la contraseña no coinciden. Si te invitaron y aún no tienes contraseña, créala desde el enlace del correo de invitación.',
     accountDisabled: 'Tu cuenta está desactivada. Contacta a tu administrador para reactivarla.',
+    invitationPending:
+      'Tu invitación está pendiente. Crea tu contraseña desde el enlace del correo de invitación.',
+    passwordWeak: 'La contraseña no cumple los requisitos',
+    passwordTooLong: 'Escribe una contraseña de 128 caracteres como máximo',
+    confirmationRequired: 'Vuelve a escribir la contraseña',
+    confirmationMismatch: 'Las contraseñas no coinciden',
     unexpected: 'No pudimos iniciar sesión. Vuelve a intentarlo en unos minutos.',
   },
   login: {
@@ -32,6 +41,61 @@ export const auth = {
   },
   forgotPassword: {
     title: 'Recupera tu contraseña',
+    description:
+      'Escribe el correo de tu cuenta y te enviaremos un enlace para crear una nueva contraseña.',
+    submit: 'Enviar enlace de recuperación',
+    submitting: 'Enviando enlace',
+    noticeStart: 'El enlace es válido por',
+    noticeTime: '30 minutos',
+    noticeEnd: '. Si no lo ves en tu bandeja de entrada, revisa la carpeta de spam.',
+    unexpected: 'No pudimos enviar el enlace. Vuelve a intentarlo en unos minutos.',
+    sentTitle: 'Revisa tu correo',
+    // Does not confirm that the account exists.
+    sentStart: 'Si hay una cuenta con',
+    sentEnd: ', te enviamos un enlace para crear una nueva contraseña.',
+    tryAnother: 'Usar otro correo',
     backToLogin: 'Volver a iniciar sesión',
+  },
+  acceptInvite: {
+    title: 'Crea tu contraseña',
+    description:
+      'Tu administrador te dio acceso a Stratos. Define una contraseña para activar tu cuenta.',
+    submit: 'Crear contraseña e ingresar',
+    submitting: 'Creando contraseña',
+    noticeStart: 'Este enlace es de un solo uso y vence en',
+    noticeTime: '24 horas',
+    unexpected: 'No pudimos crear tu contraseña. Vuelve a intentarlo en unos minutos.',
+    invalidDescription:
+      'Venció o ya se usó. Pide al administrador de tu cuenta que te envíe una invitación nueva.',
+  },
+  resetPassword: {
+    title: 'Define tu nueva contraseña',
+    description: 'Al guardarla se cerrarán las sesiones que tengas abiertas.',
+    submit: 'Guardar contraseña',
+    submitting: 'Guardando contraseña',
+    noticeStart: 'Este enlace es de un solo uso y vence en',
+    noticeTime: '30 minutos',
+    unexpected: 'No pudimos guardar tu contraseña. Vuelve a intentarlo en unos minutos.',
+    invalidDescription: 'Venció o ya se usó. Pide uno nuevo para cambiar tu contraseña.',
+    requestNew: 'Pedir un enlace nuevo',
+    doneTitle: 'Contraseña guardada',
+    doneDescription: 'Ya puedes iniciar sesión con tu nueva contraseña.',
+  },
+  emailLink: {
+    checking: 'Comprobando el enlace',
+    invalidTitle: 'Este enlace ya no es válido',
+    signIn: 'Iniciar sesión',
+  },
+  strength: {
+    label: 'Seguridad:',
+    levels: ['sin definir', 'muy débil', 'débil', 'buena', 'fuerte'],
+    met: 'Cumplido:',
+    pending: 'Pendiente:',
+    rules: {
+      length: { label: 'Mínimo 8 caracteres', hint: 'Usa al menos 8 caracteres.' },
+      uppercase: { label: 'Una letra mayúscula', hint: 'Agrega una mayúscula.' },
+      number: { label: 'Un número', hint: 'Agrega un número.' },
+      symbol: { label: 'Un símbolo (!@#$…)', hint: 'Agrega un símbolo.' },
+    },
   },
 } as const

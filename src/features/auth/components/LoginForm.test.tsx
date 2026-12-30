@@ -1,12 +1,13 @@
 import { render, screen } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { beforeEach, expect, test, vi } from 'vitest'
-import { signIn } from '../api'
+import { ApiError } from '@/lib/api'
+import { getProfile, type Profile, signIn } from '../api'
+import { enterPlatform } from '../session-navigation'
 import { LoginForm } from './LoginForm'
 
-const push = vi.hoisted(() => vi.fn())
-vi.mock('next/navigation', () => ({ useRouter: () => ({ push }) }))
-vi.mock('../api', () => ({ signIn: vi.fn() }))
+vi.mock('../api', () => ({ getProfile: vi.fn(), signIn: vi.fn() }))
+vi.mock('../session-navigation', () => ({ enterPlatform: vi.fn() }))
 
 const getEmail = () => screen.getByLabelText('Correo electrónico')
 const getPassword = () => screen.getByLabelText('Contraseña')
@@ -20,7 +21,10 @@ async function submit(email: string, password: string) {
   await user.type(getPassword(), '{Enter}')
 }
 
-beforeEach(() => vi.clearAllMocks())
+beforeEach(() => {
+  vi.clearAllMocks()
+  vi.mocked(getProfile).mockRejectedValue(new ApiError(401, 'UNAUTHORIZED'))
+})
 
 test('shows the errors, focuses the first one and does not call the service', async () => {
   await submit('', '')
@@ -36,7 +40,7 @@ test('goes to the dashboard and clears the password', async () => {
 
   await submit('ana@empresa.com', 'Secreta1')
 
-  await vi.waitFor(() => expect(push).toHaveBeenCalledWith('/dashboard'))
+  await vi.waitFor(() => expect(enterPlatform).toHaveBeenCalledOnce())
   expect(signIn).toHaveBeenCalledWith({ email: 'ana@empresa.com', password: 'Secreta1' })
   expect(getPassword()).toHaveValue('')
 })
@@ -51,7 +55,7 @@ test('with wrong credentials it explains it and keeps the email', async () => {
   )
   expect(getEmail()).toHaveValue('ana@empresa.com')
   expect(getPassword()).toHaveFocus()
-  expect(push).not.toHaveBeenCalled()
+  expect(enterPlatform).not.toHaveBeenCalled()
 })
 
 test('says when the account is disabled', async () => {
@@ -60,7 +64,31 @@ test('says when the account is disabled', async () => {
   await submit('ana@empresa.com', 'Secreta1')
 
   expect(await screen.findByRole('alert')).toHaveTextContent('Tu cuenta está desactivada')
-  expect(push).not.toHaveBeenCalled()
+  expect(enterPlatform).not.toHaveBeenCalled()
+})
+
+test('says when the invitation is pending', async () => {
+  vi.mocked(signIn).mockResolvedValue({ ok: false, reason: 'invitation-pending' })
+
+  await submit('ana@empresa.com', 'Secreta1')
+
+  expect(await screen.findByRole('alert')).toHaveTextContent('Tu invitación está pendiente')
+})
+
+test('asks to wait after too many attempts', async () => {
+  vi.mocked(signIn).mockRejectedValue(new ApiError(429, 'TOO_MANY_REQUESTS'))
+
+  await submit('ana@empresa.com', 'Secreta1')
+
+  expect(await screen.findByRole('alert')).toHaveTextContent('Hiciste demasiados intentos')
+})
+
+test('who already has a session goes straight in', async () => {
+  vi.mocked(getProfile).mockResolvedValue({} as Profile)
+
+  render(<LoginForm />)
+
+  await vi.waitFor(() => expect(enterPlatform).toHaveBeenCalledOnce())
 })
 
 test('if the service fails it says so and lets you try again', async () => {

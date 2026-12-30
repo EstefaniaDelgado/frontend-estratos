@@ -2,7 +2,23 @@ export const ROUTES = {
   home: '/',
   login: '/login',
   forgotPassword: '/forgot-password',
+  /** Opened from the emails of the API, with `?token=`. */
+  acceptInvite: '/accept-invite',
+  resetPassword: '/reset-password',
+  // Everything private hangs from here: robots.txt blocks this prefix.
   dashboard: '/dashboard',
+  water: '/dashboard/devices/water',
+  gas: '/dashboard/devices/gas',
+  energy: '/dashboard/devices/energy',
+  alerts: '/dashboard/alerts',
+  reports: '/dashboard/reports',
+  users: '/dashboard/users',
+  sites: '/dashboard/admin/sites',
+  alertRules: '/dashboard/admin/alert-rules',
+  ingestion: '/dashboard/admin/ingestion',
+  auditLog: '/dashboard/admin/audit-log',
+  account: '/dashboard/account',
+  help: '/dashboard/help',
 } as const
 
 /** Sections of the landing page. The values are the ids of the elements. */
