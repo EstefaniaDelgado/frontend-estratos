@@ -13,7 +13,11 @@ type SectionProps = {
 
 export function Section({ id, className, children }: SectionProps) {
   return (
-    <section id={id} className={cn(CONTAINER, 'pt-16 lg:pt-24', className)}>
+    // The top padding already separates it from the fixed header: the margin takes it off the jump.
+    <section
+      id={id}
+      className={cn(CONTAINER, '-scroll-mt-10 pt-16 lg:-scroll-mt-18 lg:pt-24', className)}
+    >
       {children}
     </section>
   )

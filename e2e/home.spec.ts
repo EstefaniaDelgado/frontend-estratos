@@ -46,6 +46,23 @@ test('the skip link is the first stop of the keyboard', async ({ page }) => {
   await expect(page.getByRole('link', { name: 'Saltar al contenido' })).toBeFocused()
 })
 
+test('the header stays on screen and does not cover the sections', async ({ page }) => {
+  await page.goto('/')
+  const header = page.locator('header')
+  await page.evaluate(() =>
+    window.scrollTo({ top: document.body.scrollHeight, behavior: 'instant' }),
+  )
+  await expect(header).toBeInViewport({ ratio: 1 })
+
+  await page.goto('/#sectores')
+  const title = page.getByRole('heading', { name: 'Hecho para quien administra varios puntos' })
+  await expect(title).toBeInViewport()
+  const headerBox = (await header.boundingBox())!
+  await expect
+    .poll(async () => (await title.boundingBox())!.y)
+    .toBeGreaterThan(headerBox.y + headerBox.height)
+})
+
 test('has no horizontal scroll at any width of the design', async ({ page }) => {
   await page.goto('/')
   for (const width of [360, 390, 768, 1024, 1200, 1440, 1920]) {

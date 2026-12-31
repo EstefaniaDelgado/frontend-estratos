@@ -10,7 +10,7 @@ import { NAV_LINKS } from './nav-links'
 
 export function SiteHeader() {
   return (
-    <HeaderBar>
+    <HeaderBar isSticky>
       <nav aria-label={t.nav.main} className="hidden xl:block">
         <ul className="flex items-center gap-8 text-body font-bold">
           {NAV_LINKS.map(({ href, label }) => (

@@ -249,6 +249,11 @@
     scroll-behavior: smooth;
   }
 
+  /* Leaves room for the fixed header when jumping to a section or moving with the keyboard. */
+  html:has(header[data-sticky]) {
+    scroll-padding-top: 6.5rem;
+  }
+
   body {
     @apply text-body;
   }
