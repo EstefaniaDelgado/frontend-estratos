@@ -53,6 +53,11 @@ export const auth = {
     // Does not confirm that the account exists.
     sentStart: 'Si hay una cuenta con',
     sentEnd: ', te enviamos un enlace para crear una nueva contraseña.',
+    resend: 'Reenviar enlace',
+    resendWait: 'Reenviar enlace en',
+    resending: 'Reenviando enlace',
+    // Does not confirm that the account exists either.
+    resent: 'Listo, volvimos a enviarlo. Usa el enlace más reciente: el anterior ya no sirve.',
     tryAnother: 'Usar otro correo',
     backToLogin: 'Volver a iniciar sesión',
   },

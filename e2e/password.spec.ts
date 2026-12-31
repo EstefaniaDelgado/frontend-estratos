@@ -23,6 +23,30 @@ test('asks for the recovery link', async ({ page }) => {
   expect(calls).toContain('/auth/forgot-password')
 })
 
+test('sends the recovery link again after a minute', async ({ page }) => {
+  await page.clock.install()
+  const calls = await fakeApi(page)
+  const timesSent = () => calls.filter((path) => path === '/auth/forgot-password').length
+  await page.goto('/forgot-password')
+  await page.getByRole('textbox', { name: 'Correo electrónico' }).fill('ana@empresa.com')
+  await page.getByRole('button', { name: 'Enviar enlace de recuperación' }).click()
+
+  const resend = page.getByRole('button', { name: /^Reenviar enlace/ })
+  await expect(resend).toHaveAttribute('aria-disabled', 'true')
+  expect((await new AxeBuilder({ page }).analyze()).violations).toEqual([])
+  await resend.click({ force: true })
+  expect(timesSent()).toBe(1)
+
+  await page.clock.runFor(61_000)
+  await expect(resend).toHaveText('Reenviar enlace')
+  await resend.click()
+
+  await expect(page.getByText('Listo, volvimos a enviarlo.')).toBeVisible()
+  await expect(resend).toBeFocused()
+  await expect(resend).toHaveAttribute('aria-disabled', 'true')
+  expect(timesSent()).toBe(2)
+})
+
 test('saves a new password from the recovery link', async ({ page }) => {
   await fakeApi(page)
   await page.goto('/reset-password?token=valid')

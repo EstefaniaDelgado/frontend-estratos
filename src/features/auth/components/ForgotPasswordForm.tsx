@@ -1,7 +1,7 @@
 'use client'
 
 import { zodResolver } from '@hookform/resolvers/zod'
-import { ArrowRight, Info, KeyRound, Mail, MailCheck } from 'lucide-react'
+import { ArrowRight, Info, KeyRound, Mail } from 'lucide-react'
 import { useState } from 'react'
 import { useForm } from 'react-hook-form'
 import { Alert } from '@/components/ui/Alert'
@@ -13,8 +13,8 @@ import { t } from '@/texts/es'
 import { requestPasswordReset } from '../api'
 import { forgotPasswordSchema, type ForgotPasswordValues } from '../schemas'
 import { AuthHeading } from './AuthHeading'
-import { AuthResult } from './AuthResult'
 import { BackToLogin } from './BackToLogin'
+import { ResetLinkSent } from './ResetLinkSent'
 
 const { fields, forgotPassword: texts } = t.auth
 
@@ -53,25 +53,7 @@ export function ForgotPasswordForm() {
   )
 
   if (sentTo) {
-    return (
-      <AuthResult
-        icon={MailCheck}
-        tone="success"
-        title={texts.sentTitle}
-        description={
-          <>
-            {texts.sentStart} <strong className="font-bold break-words text-fg">{sentTo}</strong>
-            {texts.sentEnd}
-          </>
-        }
-      >
-        <Button variant="soft" onClick={() => setSentTo(null)} fullWidth>
-          {texts.tryAnother}
-        </Button>
-        {notice}
-        <BackToLogin />
-      </AuthResult>
-    )
+    return <ResetLinkSent email={sentTo} notice={notice} onTryAnother={() => setSentTo(null)} />
   }
 
   return (
