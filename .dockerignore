@@ -1,0 +1,9 @@
+# Solo entra lo que usa el Dockerfile.
+*
+!package.json
+!pnpm-lock.yaml
+!pnpm-workspace.yaml
+!next.config.ts
+!tsconfig.json
+!src
+src/**/*.test.*

@@ -1,7 +1,8 @@
 import type { NextConfig } from 'next'
 
 const nextConfig: NextConfig = {
-  /* config options here */
+  // Only in the Docker image: `next start` does not support it.
+  output: process.env.BUILD_STANDALONE ? 'standalone' : undefined,
   cacheComponents: true,
   partialPrefetching: true,
   images: {

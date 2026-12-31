@@ -3,23 +3,31 @@
 import { zodResolver } from '@hookform/resolvers/zod'
 import { Mail } from 'lucide-react'
 import Link from 'next/link'
-import { useRouter } from 'next/navigation'
-import { useTransition } from 'react'
+import { useEffect, useState } from 'react'
 import { useForm } from 'react-hook-form'
 import { Alert } from '@/components/ui/Alert'
 import { Button } from '@/components/ui/Button'
 import { Field } from '@/components/ui/Field'
 import { PasswordField } from '@/components/ui/PasswordField'
+import { getErrorMessage } from '@/lib/error-message'
 import { ROUTES } from '@/lib/routes'
 import { t } from '@/texts/es'
-import { signIn } from '../api'
+import { getProfile, signIn, type SignInRejection } from '../api'
 import { loginSchema, type LoginValues } from '../schemas'
+import { enterPlatform } from '../session-navigation'
 
 const { errors: messages, fields, login } = t.auth
 
+// The first one does not say which of the two is wrong, so it does not reveal who has an account.
+// The API only gives the others with the right password.
+const REJECTION_MESSAGES: Record<SignInRejection, string> = {
+  'invalid-credentials': messages.invalidCredentials,
+  'account-disabled': messages.accountDisabled,
+  'invitation-pending': messages.invitationPending,
+}
+
 export function LoginForm() {
-  const router = useRouter()
-  const [isNavigating, startNavigation] = useTransition()
+  const [isEntering, setIsEntering] = useState(false)
   const {
     register,
     handleSubmit,
@@ -31,29 +39,38 @@ export function LoginForm() {
     resolver: zodResolver(loginSchema),
     defaultValues: { email: '', password: '' },
   })
-  const isLoading = isSubmitting || isNavigating
+  const isLoading = isSubmitting || isEntering
+
+  // Who already has a session goes straight in. Without one, or without an answer, the form stays.
+  useEffect(() => {
+    let isCurrent = true
+    getProfile().then(
+      () => isCurrent && enterPlatform(),
+      () => {},
+    )
+    return () => {
+      isCurrent = false
+    }
+  }, [])
 
   async function onSubmit(values: LoginValues) {
     try {
       const result = await signIn(values)
 
       if (!result.ok) {
-        const isDisabled = result.reason === 'account-disabled'
-        // Does not say which of the two is wrong, so it does not reveal who has an account.
-        setError('root', {
-          message: isDisabled ? messages.accountDisabled : messages.invalidCredentials,
-        })
+        setError('root', { message: REJECTION_MESSAGES[result.reason] })
         setFocus('password')
         return
       }
-    } catch {
-      setError('root', { message: messages.unexpected })
+    } catch (error) {
+      setError('root', { message: getErrorMessage(error, messages.unexpected) })
       return
     }
 
-    // Next can keep this page in memory: do not leave the password in the form.
+    // Do not leave the password in the form while the platform loads.
     reset()
-    startNavigation(() => router.push(ROUTES.dashboard))
+    setIsEntering(true)
+    enterPlatform()
   }
 
   return (

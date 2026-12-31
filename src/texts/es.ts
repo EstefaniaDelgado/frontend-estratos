@@ -1,8 +1,10 @@
 import { auth } from './auth'
+import { dashboard } from './dashboard'
 import { landing } from './landing'
 
 export const t = {
   auth,
+  dashboard,
   landing,
   nav: {
     skipToContent: 'Saltar al contenido',
@@ -15,15 +17,17 @@ export const t = {
     emailRequired: 'Escribe tu correo',
     emailInvalid: 'Escribe un correo válido',
   },
-  comingSoon: 'Esta pantalla estará disponible pronto.',
+  errors: {
+    tooManyAttempts: 'Hiciste demasiados intentos. Espera un momento y vuelve a intentarlo.',
+    connection: 'No pudimos conectar con Stratos',
+    connectionHelp: 'El servicio no respondió. Vuelve a intentarlo.',
+    retry: 'Reintentar',
+  },
+  comingSoon: 'Esta sección estará disponible pronto.',
   resources: {
     water: 'Agua',
     gas: 'Gas',
     energy: 'Energía',
-  },
-  dashboard: {
-    title: 'Vista general',
-    signOut: 'Cerrar sesión',
   },
   meta: {
     title: 'Stratos · Monitoreo de agua, gas y energía',
